@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mio Design — Communication | Design | Digital</title>
+    <meta
+      name="description"
+      content="Mio Design is a full-service communication, design, and digital agency delivering award-winning campaigns and innovative platforms."
+    />
+    <meta name="theme-color" content="#1e1e22" />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="nav" id="navbar">
+      <a href="#hero"
+        ><img src="assets/logo-small.webp" alt="Mio Design" class="nav__logo"
+      /></a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li>
+          <a href="#contact"
+            ><button class="nav__cta" id="navShareBtn">Share ↗</button></a
+          >
+        </li>
+      </ul>
+      <button class="nav__burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <img
+        src="assets/watercolor-globe.webp"
+        alt=""
+        class="hero__accent"
+        aria-hidden="true"
+      />
+      <div class="hero__inner">
+        <img src="assets/logo-large.webp" alt="Mio Design" class="hero__logo" />
+        <p class="hero__tag" id="heroTag">
+          Communication &nbsp;|&nbsp; Design &nbsp;|&nbsp; Digital
+        </p>
+        <p class="hero__sub" id="heroSub">
+          Crafting stories that move people &amp; brands forward
+        </p>
+      </div>
+      <div class="hero__scroll"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- Services -->
+    <section class="sec sec--alt" id="services">
+      <div class="sec__inner">
+        <div class="sec__head sr">
+          <span class="label-sm">What We Do</span>
+          <h2>Services</h2>
+          <div class="sec__divider"></div>
+        </div>
+        <div class="svc-list sr-stag" id="servicesList">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Work / Clients -->
+    <section class="sec" id="work">
+      <div class="sec__inner">
+        <div class="sec__head sr">
+          <span class="label-sm">Selected Work</span>
+          <h2>Our Clients</h2>
+          <p>
+            Work organized by client. Click to explore projects, campaigns, and
+            deliverables.
+          </p>
+          <div class="sec__divider"></div>
+        </div>
+        <div class="clients-grid sr-stag" id="clientsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards -->
+    <section class="sec sec--alt" id="awards">
+      <div class="sec__inner">
+        <div class="sec__head sr" style="text-align: center">
+          <span class="label-sm">Recognition</span>
+          <h2>Awards</h2>
+          <p style="margin: 0 auto">
+            Endorsement of our hard work. The little joys that keep us
+            motivated.
+          </p>
+        </div>
+        <div class="awards-row sr">
+          <img src="assets/award-1.webp" alt="Award" class="award-img" />
+          <img src="assets/award-2.webp" alt="Award" class="award-img" />
+          <img src="assets/award-3.webp" alt="Award" class="award-img" />
+          <img src="assets/award-4.webp" alt="Award" class="award-img" />
+          <img src="assets/award-5.webp" alt="Award" class="award-img" />
+          <img src="assets/image21.png" alt="Award" class="award-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sec cta" id="contact">
+      <div class="sec__inner sr">
+        <span class="label-sm">Get In Touch</span>
+        <h2>Thank You</h2>
+        <p>
+          Interested in what we can create together? Share this page or reach
+          out.
+        </p>
+        <button class="btn-share" id="shareBtn">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8" />
+            <polyline points="16 6 12 2 8 6" />
+            <line x1="12" y1="2" x2="12" y2="15" />
+          </svg>
+          Share This Page
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div>
+          <img src="assets/logo-small.webp" alt="Mio" class="footer__logo" />
+          <p class="footer__text">
+            Mio Design Private Limited<br />Communication | Design | Digital
+          </p>
+        </div>
+        <details>
+          <summary>Disclaimer</summary>
+          <p>
+            This presentation has been prepared by Mio Design Private Limited
+            (the "Company") &amp; for illustrative purposes only. Strictly
+            confidential — not to be copied, published, or distributed without
+            consent.
+          </p>
+        </details>
+      </div>
+    </footer>
+
+    <!-- Project Modal (populated by JS) -->
+    <div class="project-modal-overlay" id="projectOverlay">
+      <div class="project-modal" id="projectModal">
+        <div class="project-modal__header">
+          <div>
+            <h2 id="pmTitle"></h2>
+            <div class="project-modal__meta">
+              <span class="project-modal__badge" id="pmType"></span>
+              <span class="project-modal__year" id="pmYear"></span>
+            </div>
+          </div>
+          <button class="project-modal__close" id="pmClose">&times;</button>
+        </div>
+        <div class="project-modal__body">
+          <div class="pm-text-col">
+            <blockquote class="project-modal__brief" id="pmBrief"></blockquote>
+            <p class="project-modal__desc" id="pmDesc"></p>
+            <div class="tags" id="pmTags"></div>
+            <div class="stats-row" id="pmStats"></div>
+          </div>
+          <div id="pmMedia"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox__close" id="lbClose">&times;</button>
+      <div class="lightbox__content" id="lbContent"></div>
+      <p class="lightbox__caption" id="lbCaption"></p>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">Link copied to clipboard</div>
+
+    <!-- Admin link -->
+    <!-- <a href="admin.html" class="admin-link">Admin CMS</a> -->
+
+    <script src="cms-data.js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>

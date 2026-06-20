@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mio Design — CMS Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar__header">
+        <img src="assets/logo-small.webp" alt="Mio" class="sidebar__logo">
+        <span class="sidebar__title">CMS</span>
+      </div>
+      <nav class="sidebar__nav">
+        <a href="#" class="sidebar__link active" data-view="clients"><span class="icon">◆</span> Clients</a>
+        <a href="#" class="sidebar__link" data-view="site"><span class="icon">⚙</span> Site Settings</a>
+      </nav>
+      <div class="sidebar__footer">
+        <a href="index.html">← View Live Site</a>
+        <a href="#" id="resetDataBtn">Reset to Defaults</a>
+        <a href="#" id="exportBtn">Export Data (JSON)</a>
+        <a href="#" id="importBtn">Import Data</a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+      <!-- Clients View (default) -->
+      <div id="view-clients">
+        <div class="page-header">
+          <div>
+            <h1>Clients</h1>
+            <p>Manage clients and their projects</p>
+          </div>
+          <button class="btn btn-primary" id="addClientBtn">+ Add Client</button>
+        </div>
+        <div class="panel">
+          <div class="panel__body" id="clientsList" style="padding:0;">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Editor View -->
+      <div id="view-client-editor" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1 id="ceTitle">Edit Client</h1>
+          </div>
+          <button class="btn btn-ghost" id="ceBack">← Back to Clients</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header"><h3>Client Details</h3></div>
+          <div class="panel__body">
+            <input type="hidden" id="ceId">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Client Name</label>
+                <input type="text" class="form-input" id="ceName" placeholder="e.g. Emkay Wealth">
+              </div>
+              <div class="form-group">
+                <label>Industry</label>
+                <input type="text" class="form-input" id="ceIndustry" placeholder="e.g. Financial Services">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Logo (URL or upload)</label>
+              <div style="display:flex;gap:.5rem;">
+                <input type="text" class="form-input" id="ceLogoUrl" placeholder="assets/logo.png or paste URL">
+                <label class="btn btn-ghost" style="white-space:nowrap;">
+                  Upload
+                  <input type="file" accept="image/*" id="ceLogoFile" style="display:none;">
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="panel__footer">
+            <button class="btn btn-primary" id="ceSave">Save Client</button>
+          </div>
+        </div>
+
+        <!-- Projects under this client -->
+        <div style="margin-top:1.5rem;">
+          <div class="page-header">
+            <h1 style="font-size:1.15rem;">Projects</h1>
+            <button class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
+          </div>
+          <div class="panel">
+            <div class="panel__body" id="projectsList" style="padding:0;">
+              <!-- Rendered -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project Editor View -->
+      <div id="view-project-editor" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1 id="peTitle">Edit Project</h1>
+          </div>
+          <button class="btn btn-ghost" id="peBack">← Back to Client</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel__header"><h3>Project Details</h3></div>
+          <div class="panel__body">
+            <input type="hidden" id="peClientId">
+            <input type="hidden" id="peId">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Title</label>
+                <input type="text" class="form-input" id="peProjectTitle" placeholder="e.g. Naavik App Campaign">
+              </div>
+              <div class="form-group">
+                <label>Year</label>
+                <input type="text" class="form-input" id="peYear" placeholder="e.g. 2023">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <input type="text" class="form-input" id="peType" placeholder="e.g. Brand Campaign">
+            </div>
+            <div class="form-group">
+              <label>Brief (short quote/insight)</label>
+              <textarea class="form-textarea" id="peBrief" placeholder="The key insight or challenge..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea class="form-textarea" id="peDesc" placeholder="Full project description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>Tags (press Enter to add)</label>
+              <div class="tags-input" id="peTagsInput">
+                <input type="text" placeholder="Add tag..." id="peTagField">
+              </div>
+            </div>
+          </div>
+          <div class="panel__footer">
+            <button class="btn btn-primary" id="peSave">Save Project</button>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="panel" style="margin-top:1rem;">
+          <div class="panel__header">
+            <h3>Stats / Metrics</h3>
+            <button class="btn btn-ghost btn-sm" id="addStatBtn">+ Add Stat</button>
+          </div>
+          <div class="panel__body">
+            <div class="stats-editor" id="statsEditor">
+              <!-- Rendered -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Media -->
+        <div class="panel" style="margin-top:1rem;">
+          <div class="panel__header">
+            <h3>Media (Images, Videos, PDFs)</h3>
+          </div>
+          <div class="panel__body">
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-icon">↑</div>
+              <p>Click to upload or drag & drop<br><small>Images, Videos, PDFs (max ~5MB for localStorage)</small></p>
+              <input type="file" id="mediaFileInput" accept="image/*,video/*,application/pdf" multiple style="display:none;">
+            </div>
+            <div class="media-grid" id="mediaGrid">
+              <!-- Rendered -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Site Settings View -->
+      <div id="view-site" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Site Settings</h1>
+            <p>Configure the public microsite content</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel__header"><h3>Hero Section</h3></div>
+          <div class="panel__body">
+            <div class="form-group">
+              <label>Site Title</label>
+              <input type="text" class="form-input" id="ssTitle" placeholder="Mio Design">
+            </div>
+            <div class="form-group">
+              <label>Tagline</label>
+              <input type="text" class="form-input" id="ssTagline" placeholder="Communication | Design | Digital">
+            </div>
+            <div class="form-group">
+              <label>Subtitle</label>
+              <input type="text" class="form-input" id="ssSubtitle" placeholder="Crafting stories that move...">
+            </div>
+          </div>
+          <div class="panel__footer">
+            <button class="btn btn-primary" id="ssSave">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirm Dialog -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-dialog">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMsg">This action cannot be undone.</p>
+      <div class="confirm-dialog__actions">
+        <button class="btn btn-ghost" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="adminToast">Saved</div>
+
+  <!-- Import file input (hidden) -->
+  <input type="file" id="importFileInput" accept=".json" style="display:none;">
+
+  <script src="cms-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
